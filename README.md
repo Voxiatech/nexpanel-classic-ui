@@ -10,25 +10,6 @@ A frontend patch for NexPanel that replaces the sidebar with an XUI-style top me
 - **Mobile menu.** An XUI-style accordion panel under the top bar, with a large hamburger control immediately after the logo.
 - **Live Streams Status.** XUI-style uptime (`02h 31m 42s`). Colour follows the panel’s existing Online yellow/orange thresholds (default: last 3 hours, yellow from 2 restarts, orange/red from 5). An orange “!” appears when there are restarts or failed connection attempts. Click the badge to open the restart history.
 
-## Screenshots
-
-Desktop top menu (Quick Tools and Mass Edit on the right):
-
-![Desktop top menu](screenshots/desktop-top-menu.png)
-
-Content dropdown and flyout:
-
-![Content dropdown](screenshots/content-dropdown.png)
-
-Live Streams, including the Status column (uptime is shown for online streams; disabled streams keep the panel’s Disabled badge):
-
-![Live Streams](screenshots/live-streams.png)
-
-Mobile menu open, and the hamburger next to the logo:
-
-![Mobile menu](screenshots/mobile-menu.png)
-![Mobile hamburger](screenshots/mobile-hamburger.png)
-
 ## Requirements
 
 - NexPanel 1.2.x (developed and tested against 1.2.149)
