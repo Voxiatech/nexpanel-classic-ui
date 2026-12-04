@@ -1,6 +1,6 @@
 # NexPanel Classic UI
 
-**Version 1.1.0** (2026-12-04) — tested on NexPanel 1.2.150 (and 1.2.149)
+**Version 1.1.1** (2026-12-04) — module for NexPanel 1.2.151+ (patch script for 1.2.149–1.2.150)
 
 A frontend patch for NexPanel that replaces the sidebar with an XUI-style top menu and upgrades the Live Streams Status column.
 
@@ -12,13 +12,38 @@ A frontend patch for NexPanel that replaces the sidebar with an XUI-style top me
 
 - **Theme picker** — a *Theme* section on the My Account page with full-look presets: Default, Midnight Neon, X Classic, Tron and Blade Runner. Each restyles backgrounds (CSS/SVG only, no external images), sidebar, header, cards, buttons, inputs, tables and borders without changing the layout. The choice is stored per browser and applied before the first render; animations stop with `prefers-reduced-motion`.
 
-## Requirements
+## Install (NexPanel 1.2.151 or later: module)
+
+NexPanel Classic UI is now a regular NexPanel module (module API 3). It changes the panel through the module API, never
+its files, so it stays after every panel update.
+
+In **System > Modules > Install a module**, paste:
+
+```
+https://github.com/Voxiatech/nexpanel-classic-ui/tree/main/module
+```
+
+Review the safety check (the module's `panel_ui` script is listed as a point to check, which is normal for a look module) and confirm.
+The module id is `classic_ui`, the same as the Module market version, so it upgrades that one in place.
+
+**Themes (1.1.0).** Account > My Account gets a **Theme** card: Default, Midnight Neon, X Classic, Tron and Blade Runner.
+The choice is kept in the browser and applied instantly; animated backgrounds respect "reduce motion".
+
+**Back to the panel's own look.** Turn the module off (or remove it) in System > Modules: the top menu, Status column and
+themes are gone at once. If the panel cannot be used, open `/modules?np_safe=1`.
+
+## Legacy patch script (NexPanel before 1.2.151)
+
+`nexpanel-classic-ui.py` rewrites the panel's frontend bundle and must be rerun after each update. It is kept only for
+panels older than 1.2.151; on 1.2.151 or later use the module above instead.
+
+### Requirements
 
 - NexPanel 1.2.x (developed and tested against 1.2.149)
 - Python 3
 - Root (or write access to the NexPanel web root) on the panel host
 
-## Install
+### Install
 
 On the NexPanel host:
 
@@ -34,7 +59,7 @@ The default web root is `/opt/nexpanel/web`. To use another path:
 sudo python3 nexpanel-classic-ui.py --web-dir /opt/nexpanel/web
 ```
 
-## After a NexPanel update
+### After a NexPanel update
 
 NexPanel updates replace the frontend bundle, which removes this patch. Re-run the same command after every update:
 
@@ -42,7 +67,7 @@ NexPanel updates replace the frontend bundle, which removes this patch. Re-run t
 sudo python3 nexpanel-classic-ui.py
 ```
 
-## Revert
+### Revert
 
 Restore the timestamped `index.html` backup created just before the patch was applied:
 
@@ -52,7 +77,7 @@ sudo cp /opt/nexpanel/web/index.html.bak-YYYYMMDD-HHMMSS /opt/nexpanel/web/index
 
 Use the timestamp the script printed, or the most recent `index.html.bak-*` if you are unsure. The pre-patch JavaScript bundle is also saved as `assets/<bundle>.bak-<timestamp>`.
 
-## Why this is a bundle patch, not a NexPanel module
+### Why this is a bundle patch, not a NexPanel module
 
 NexPanel can install add-on modules: their own pages, a menu entry, dashboard widgets, and buttons or tabs on Lines. That module API cannot currently replace the main menu (sidebar / header) or the Live Streams Status column, so these UI changes patch the frontend JavaScript bundle and must be reapplied after a panel update.
 
@@ -68,6 +93,9 @@ without editing the bundled JavaScript. With those two extension points, this pr
 [GNU Affero General Public License v3.0](LICENSE)
 
 ## Changelog
+
+- **1.1.1** (2026-12-04): the module (folder `module/`) is included in the release, so the panel finds it from the release tag.
+- **Module 1.1.0**: theme picker (Default, Midnight Neon, X Classic, Tron, Blade Runner) added to the module `classic_ui` (based on the module 1.0.0 rebuilt by the NexPanel author).
 
 - **1.1.0** (2026-12-04): new independent feature, the Theme picker on the My Account page (5 full-look presets, frontend only, stored in the browser). Skipped with a message if its anchor is missing; the other features are unaffected.
 - **1.0.1** (2026-12-04): works on NexPanel 1.2.150 (v1.0.0 safe-failed there). No longer depends on minified function/variable names: anchors are stable strings (`data-testid` values, CSS class strings, route paths, React Router error messages) matched by regexes that capture the minified identifiers of the current build. Each feature (status badge, desktop menu, mobile menu) is applied independently: if one no longer matches it is skipped with a clear message and the others are still applied; if nothing matches, nothing is written. Fixed the 48 px hamburger showing on desktop. Added `--dry-run` and a Node.js syntax check of the patched bundle (when `node` is installed).
