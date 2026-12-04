@@ -1,6 +1,6 @@
 # NexPanel Classic UI
 
-**Version 1.0.1** (2026-12-04) — tested on NexPanel 1.2.150 (and 1.2.149)
+**Version 1.1.0** (2026-12-04) — tested on NexPanel 1.2.150 (and 1.2.149)
 
 A frontend patch for NexPanel that replaces the sidebar with an XUI-style top menu and upgrades the Live Streams Status column.
 
@@ -9,6 +9,8 @@ A frontend patch for NexPanel that replaces the sidebar with an XUI-style top me
 - **Desktop top menu.** Dashboard, Content, Business, Access, System, and Account, in the same `max-w-[1700px]` column as the page content, so the first item lines up with the page title. Nested items open as flyouts. Quick Tools and Mass Edit sit at the right end of the nav bar. The header (logo and account actions) uses the same centered box, so the logo lines up with Dashboard.
 - **Mobile menu.** An XUI-style accordion panel under the top bar, with a large hamburger control immediately after the logo.
 - **Live Streams Status.** XUI-style uptime (`02h 31m 42s`). Colour follows the panel’s existing Online yellow/orange thresholds (default: last 3 hours, yellow from 2 restarts, orange/red from 5). An orange “!” appears when there are restarts or failed connection attempts. Click the badge to open the restart history.
+
+- **Theme picker** — a *Theme* section on the My Account page with full-look presets: Default, Midnight Neon, X Classic, Tron and Blade Runner. Each restyles backgrounds (CSS/SVG only, no external images), sidebar, header, cards, buttons, inputs, tables and borders without changing the layout. The choice is stored per browser and applied before the first render; animations stop with `prefers-reduced-motion`.
 
 ## Requirements
 
@@ -67,5 +69,6 @@ without editing the bundled JavaScript. With those two extension points, this pr
 
 ## Changelog
 
+- **1.1.0** (2026-12-04): new independent feature, the Theme picker on the My Account page (5 full-look presets, frontend only, stored in the browser). Skipped with a message if its anchor is missing; the other features are unaffected.
 - **1.0.1** (2026-12-04): works on NexPanel 1.2.150 (v1.0.0 safe-failed there). No longer depends on minified function/variable names: anchors are stable strings (`data-testid` values, CSS class strings, route paths, React Router error messages) matched by regexes that capture the minified identifiers of the current build. Each feature (status badge, desktop menu, mobile menu) is applied independently: if one no longer matches it is skipped with a clear message and the others are still applied; if nothing matches, nothing is written. Fixed the 48 px hamburger showing on desktop. Added `--dry-run` and a Node.js syntax check of the patched bundle (when `node` is installed).
 - **1.0.0** (2026-12-04): first public release: XUI-style desktop top menu, mobile accordion menu, uptime Status column with restart history.
