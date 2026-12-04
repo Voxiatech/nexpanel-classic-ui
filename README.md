@@ -1,6 +1,6 @@
 # NexPanel Classic UI
 
-**Version 1.0.0** (2026-12-04) — tested on NexPanel 1.2.149
+**Version 1.0.1** (2026-12-04) — tested on NexPanel 1.2.150 (and 1.2.149)
 
 A frontend patch for NexPanel that replaces the sidebar with an XUI-style top menu and upgrades the Live Streams Status column.
 
@@ -67,4 +67,5 @@ without editing the bundled JavaScript. With those two extension points, this pr
 
 ## Changelog
 
+- **1.0.1** (2026-12-04): works on NexPanel 1.2.150 (v1.0.0 safe-failed there). No longer depends on minified function/variable names: anchors are stable strings (`data-testid` values, CSS class strings, route paths, React Router error messages) matched by regexes that capture the minified identifiers of the current build. Each feature (status badge, desktop menu, mobile menu) is applied independently: if one no longer matches it is skipped with a clear message and the others are still applied; if nothing matches, nothing is written. Fixed the 48 px hamburger showing on desktop. Added `--dry-run` and a Node.js syntax check of the patched bundle (when `node` is installed).
 - **1.0.0** (2026-12-04): first public release: XUI-style desktop top menu, mobile accordion menu, uptime Status column with restart history.
