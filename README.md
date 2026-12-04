@@ -1,5 +1,7 @@
 # NexPanel Classic UI
 
+**Version 1.0.0** (2026-12-04) — tested on NexPanel 1.2.149
+
 **Français :** Ce patch applique une interface inspirée de XUI à NexPanel : menu supérieur (Dashboard, Content, Business, Access, System, Account), Quick Tools et Mass Edit à droite, menu mobile en accordéon avec un grand bouton hamburger à côté du logo, et une colonne Status qui affiche le temps de fonctionnement (couleur selon le nombre de redémarrages ; un clic ouvre l’historique). Licence AGPL-3.0. Mode d’emploi ci-dessous.
 
 A frontend patch for NexPanel that replaces the sidebar with an XUI-style top menu and upgrades the Live Streams Status column.
@@ -64,3 +66,7 @@ without editing the bundled JavaScript. With those two extension points, this pr
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE)
+
+## Changelog
+
+- **1.0.0** (2026-12-04): first public release: XUI-style desktop top menu, mobile accordion menu, uptime Status column with restart history.

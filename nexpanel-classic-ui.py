@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NexPanel Classic UI — one patch for both customizations:
+"""NexPanel Classic UI v1.0.0 — one patch for both customizations:
   1) Live Streams Status: XUI-style uptime (02h 31m 42s) + orange "!" when restarts > 0,
      click opens the existing restart history.
   2) Desktop top menu (Dashboard, Content, Business, Access, System, Account) in the
@@ -16,6 +16,8 @@ Idempotent. Backs up index.html and the current JS bundle as *.bak-<timestamp>.
 Exits with an error (no files written) if the panel JS no longer matches the expected
 anchors — the patch then needs adapting for that NexPanel version.
 """
+__version__ = "1.0.0"
+
 import argparse
 import os
 import re
@@ -239,6 +241,7 @@ def apply_upgrades(src):
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Apply the NexPanel Classic UI frontend patch.")
+    p.add_argument("--version", action="version", version="NexPanel Classic UI " + __version__)
     p.add_argument(
         "--web-dir",
         default="/opt/nexpanel/web",
